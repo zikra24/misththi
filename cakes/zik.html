@@ -448,6 +448,7 @@
       border-width: 100px;
     }
     </style>
+    
 </head>
 <body>
     <!-- Sticky Navigation Bar -->
@@ -575,7 +576,311 @@
       <img src="https://theobroma.in/cdn/shop/files/HIGH_RES_Hamper_Gifting_02_-_1200x1000_1.jpg?v=1682674967" alt="Gift Hamper"/>
     </div>
   </div>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tea-Time Delights</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdf4e3;
+      color: #b38b4d;
+    }
+    
+    .container-tea {
+      max-width: 900px;
+      margin: 80px auto;
+      display: flex;
+      gap: 40px;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: center;
+    }
 
+    .image-wrapper {
+      flex: 1;
+      border: 3px solid #b38b4d;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 6px 12px rgba(179, 139, 77, 0.2);
+      position: relative;
+      overflow: hidden;
+      max-width: 350px;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      transition: opacity 1s ease-in-out;
+      opacity: 1;
+      height: auto;
+    }
+
+    .content {
+      flex: 1.2;
+      max-width: 480px;
+    }
+
+    .content h2 {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #a07825;
+    }
+
+    .subtitle-icons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle-icon {
+      width: 14px;
+      height: 4px;
+      background-color: #a1c7cd;
+      border-radius: 2px;
+    }
+
+    .content p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #4a423e;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #a1c7cd;
+      color: #5f5449;
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 25px;
+      box-shadow: 0 4px 6px rgba(161, 199, 205, 0.5);
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      border-color: #a1c7cd;
+      color: #a1c7cd;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        flex-direction: column;
+      }
+      .image-wrapper, .content {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="container-tea">
+    <div class="image-wrapper">
+      <img id="slideshow-image" src="https://theobroma.in/cdn/shop/files/Tea-Cakes.gif?v=1709131871" alt="Tea-Time Cake" />
+    </div>
+    <div class="content">
+      <h2>Tea-Time Delights</h2>
+      <div class="subtitle-icons">
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+      </div>
+      <p>Pick the perfect companion for your tea (or coffee!) from a range of tea cakes &amp; more.</p>
+      <a href="#" class="btn">KNOW MORE</a>
+    </div>
+  </section>
+
+  <script>
+    // Array of image URLs to show in slideshow
+    const images = [
+      "https://theobroma.in/cdn/shop/files/Tea-Cakes.gif?v=1709131871"
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById('slideshow-image');
+    const fadeDuration = 1000; // fade effect duration in ms
+    const intervalTime = 4000; // time per slide in ms
+
+    function changeImage() {
+      // Fade out
+      imgElement.style.opacity = 0;
+
+      setTimeout(() => {
+        // Change image source after fade out
+        currentIndex = (currentIndex + 1) % images.length;
+        imgElement.src = images[currentIndex];
+
+        // Fade in
+        imgElement.style.opacity = 1;
+      }, fadeDuration);
+    }
+
+    // Start the slideshow interval
+    setInterval(changeImage, intervalTime);
+  </script>
+   
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Our Best Sellers</title>
+<style>
+  /* Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+  .section-container {
+    padding: 60px 20px 80px;
+    text-align: center;
+    max-width: 2000px;
+    margin: 0 auto;
+    background-color: white;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+    color: #a67c24;
+    font-weight: 700;
+  }
+
+  /* Subtle decorative dots under title */
+  .section-decorative-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 40px;
+  }
+  .section-decorative-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: #9dc5da;
+    border-radius: 50%;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgb(179 139 77 / 0.15);
+    padding: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 18px rgb(179 139 77 / 0.35);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .product-name {
+    font-size: 0.9rem;
+    margin-top: 8px;
+    color: #a67c24;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Responsive for smaller screens */
+  @media (max-width: 920px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="section-container" aria-label="Our Best Sellers">
+
+  <h2 class="section-title">Our Best Sellers</h2>
+  <div class="section-decorative-dots">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1618219936083-66f0fa19001e?auto=format&fit=crop&w=300&q=80" alt="Fresh Cream Pineapple Cake" />
+      <div class="product-name">Fresh Cream Pineapple Cake</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80" alt="Overload Brownie" />
+      <div class="product-name">Overload Brownie</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=300&q=80" alt="Dense Loaf" />
+      <div class="product-name">Dense Loaf</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1645208349312-133687e4695c?auto=format&fit=crop&w=300&q=80" alt="Baked Wada Pao (1 Pc)" />
+      <div class="product-name">Baked Wada Pao (1 Pc)</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1612197521689-edc8d10c3b25?auto=format&fit=crop&w=300&q=80" alt="Blueberry Cheesecake Cup" />
+      <div class="product-name">Blueberry Cheesecake Cup</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1559628233-b32b7a67bdb0?auto=format&fit=crop&w=300&q=80" alt="Chocoholic Pastry" />
+      <div class="product-name">Chocoholic Pastry</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1562440499-98b805d8beaf?auto=format&fit=crop&w=300&q=80" alt="Chocolate Chip Cookies" />
+      <div class="product-name">Chocolate Chip Cookies</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://images.unsplash.com/photo-1505253210343-01c54bdbd22c?auto=format&fit=crop&w=300&q=80" alt="Butter Palmiers" />
+      <div class="product-name">Butter Palmiers</div>
+    </div>
+
+  </div>
+
+</section>
 </body>
 </html>
 
