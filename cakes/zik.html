@@ -448,6 +448,7 @@
       border-width: 100px;
     }
     </style>
+    
 </head>
 <body>
     <!-- Sticky Navigation Bar -->
@@ -535,6 +536,7 @@
             hamburger.classList.toggle('active');
         });
     </script>
+    
 
 <section class="products" aria-label="Our Products">
   <h2>Our Products</h2>
@@ -575,6 +577,815 @@
       <img src="https://theobroma.in/cdn/shop/files/HIGH_RES_Hamper_Gifting_02_-_1200x1000_1.jpg?v=1682674967" alt="Gift Hamper"/>
     </div>
   </div>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tea-Time Delights</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdf4e3;
+      color: #b38b4d;
+    }
+    
+    .container-tea {
+      max-width: 900px;
+      margin: 80px auto;
+      display: flex;
+      gap: 40px;
+      padding: 0 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-wrapper {
+      flex: 1;
+      border: 3px solid #b38b4d;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 6px 12px rgba(179, 139, 77, 0.2);
+      position: relative;
+      overflow: hidden;
+      max-width: 350px;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      transition: opacity 1s ease-in-out;
+      opacity: 1;
+      height: auto;
+    }
+
+    .content {
+      flex: 1.2;
+      max-width: 480px;
+    }
+
+    .content h2 {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      margin-top: auto;
+      color: #a07825;
+    }
+
+    .subtitle-icons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle-icon {
+      width: 14px;
+      height: 4px;
+      background-color: #a1c7cd;
+      border-radius: 2px;
+    }
+
+    .content p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #4a423e;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #a1c7cd;
+      color: #5f5449;
+      padding: 12px 28px;
+      font-weight: 600;
+      border-radius: 25px;
+      box-shadow: 0 4px 6px rgba(161, 199, 205, 0.5);
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      border-color: #a1c7cd;
+      color: #a1c7cd;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        flex-direction: column;
+      }
+      .image-wrapper, .content {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testimonial Slider</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap');
+
+    .container{
+        background-color: #f0f7ef;;
+    }
+    
+
+    .section.section-testimonal{
+        background-color: #f0f7ef;;
+    }
+    .testimonial-section {
+      max-width: 1500px;
+      margin: 60px auto;
+      text-align: center;
+      position: relative;
+      padding: 0 0px;
+      background-color: #f0f7ef;;
+      margin-bottom: 50px;
+      margin: 0;
+    }
+
+    .testimonial-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: #a37e31; /* golden brown */
+      margin-top: auto;
+      font-weight: 700;
+      padding-top: 100px;
+    }
+
+    .decorative-diamonds {
+      margin: 0 auto 20px;
+      width: max-content;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .diamond {
+      width: 12px;
+      height: 12px;
+      background-color: #91aabc; /* blue */
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .quote-icon {
+      font-size: 42px;
+      color: #bca55d; /* light gold */
+      margin-bottom: 28px;
+      font-family: serif;
+      user-select: none;
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      min-height: 90px;
+      transition: opacity 0.6s ease;
+      margin-bottom: 50px;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: #a37e31;
+      font-size: 1rem;
+      margin-bottom: 50px;
+      padding-bottom: 90px;
+    }
+
+    /* Cupcake images */
+    .cupcake-left, .cupcake-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .cupcake-left {
+      left: 10px;
+    }
+
+    .cupcake-right {
+      right: 10px;
+    }
+
+    /* Navigation Arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: #a37e31;
+      cursor: pointer;
+      user-select: none;
+      background: #f0f7ef;
+      border: 2px solid #a37e31;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      line-height: 32px;
+      font-weight: 700;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+    }
+
+    .nav-arrow:hover {
+      background-color: #a37e31;
+      color: #fdfaf6;
+    }
+
+    .nav-left {
+      left: 5px;
+    }
+
+    .nav-right {
+      right: 5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .testimonial-section {
+        padding: 0 20px;
+        background-color: #f0f7ef;;
+      }
+      .cupcake-left, .cupcake-right {
+        width: 45px;
+      }
+      .testimonial-text {
+        font-size: 1rem;
+        margin-bottom: 50px;
+      }
+    }
+  </style>
+  <section>
+
+<div class=" =container">
+  <section class="testimonial-section" aria-label="Testimonials slider">
+    <h2>Testimonials</h2>
+
+    <div class="decorative-diamonds" aria-hidden="true">
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+    </div>
+
+    <div class="quote-icon">“</div>
+
+    <div id="testimonial-text" class="testimonial-text" aria-live="polite"></div>
+    <div id="testimonial-author" class="testimonial-author"></div>
+
+    
+    <button class="nav-arrow nav-left" aria-label="Previous testimonial" id="prevBtn">&#8249;</button>
+    <button class="nav-arrow nav-right" aria-label="Next testimonial" id="nextBtn">&#8250;</button>
+  </section>
+
+  <script>
+    const testimonials = [
+      {
+        text: "I love all Theobroma products but the chocolate overload brownie has been my all-time favourite and truly justifies its name with its rich chocolate gooeyness. Theobroma is truly one of our favourite places!",
+        author: "Meenakshi Verma, Pune"
+      },
+      {
+        text: "Every bite from Theobroma is a delight. The freshness and taste always bring me back for more. Their cakes are a perfect blend of tradition and innovation.",
+        author: "Anjali Kapoor, Mumbai"
+      },
+      {
+        text: "Fantastic quality and amazing flavors! Theobroma has set the benchmark for pastries and chocolates that I’ve ever tasted.",
+        author: "Rajesh Iyer, Bengaluru"
+      }
+    ];
+
+
+    const testimonialTextElem = document.getElementById('testimonial-text');
+    const testimonialAuthorElem = document.getElementById('testimonial-author');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function displayTestimonial(index) {
+      // Fade effect
+      testimonialTextElem.style.opacity = 0;
+      testimonialAuthorElem.style.opacity = 0;
+
+      setTimeout(() => {
+        testimonialTextElem.textContent = testimonials[index].text;
+        testimonialAuthorElem.textContent = testimonials[index].author;
+        testimonialTextElem.style.opacity = 1;
+        testimonialAuthorElem.style.opacity = 1;
+      }, 300);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex === 0) ? testimonials.length - 1 : currentIndex - 1;
+      displayTestimonial(currentIndex);
+      resetAutoSlide();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % testimonials.length;
+      displayTestimonial(currentIndex);
+      resetAutoSlide();
+    });
+
+    // Auto slide every 7 seconds
+    let slideInterval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % testimonials.length;
+      displayTestimonial(currentIndex);
+    }, 7000);
+
+    function resetAutoSlide() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % testimonials.length;
+        displayTestimonial(currentIndex);
+      }, 7000);
+    }
+
+    // Initialize first testimonial
+    displayTestimonial(currentIndex);
+  </script>
+
+
+</head>
+<body>
+  <section class="container-tea">
+    <div class="image-wrapper">
+      <img id="slideshow-image" src="https://theobroma.in/cdn/shop/files/Tea-Cakes.gif?v=1709131871" alt="Tea-Time Cake" />
+    </div>
+    <div class="content">
+      <h2>Tea-Time Delights</h2>
+      <div class="subtitle-icons">
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+        <div class="subtitle-icon"></div>
+      </div>
+      <p>Pick the perfect companion for your tea (or coffee!) from a range of tea cakes &amp; more.</p>
+      <a href="#" class="btn">KNOW MORE</a>
+    </div>
+  </section>
+
+  <script>
+    // Array of image URLs to show in slideshow
+    const images = [
+      "https://theobroma.in/cdn/shop/files/Tea-Cakes.gif?v=1709131871"
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById('slideshow-image');
+    const fadeDuration = 1000; // fade effect duration in ms
+    const intervalTime = 4000; // time per slide in ms
+
+    function changeImage() {
+      // Fade out
+      imgElement.style.opacity = 0;
+
+      setTimeout(() => {
+        // Change image source after fade out
+        currentIndex = (currentIndex + 1) % images.length;
+        imgElement.src = images[currentIndex];
+
+        // Fade in
+        imgElement.style.opacity = 1;
+      }, fadeDuration);
+    }
+
+    // Start the slideshow interval
+    setInterval(changeImage, intervalTime);
+  </script>
+   
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Our Best Sellers</title>
+<style>
+  /* Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+  .section-container {
+    padding: 60px 20px 80px;
+    text-align: center;
+    max-width: 2000px;
+    margin: 0 auto;
+    background-color: white;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+    color: #a67c24;
+    font-weight: 700;
+  }
+
+  /* Subtle decorative dots under title */
+  .section-decorative-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 40px;
+  }
+  .section-decorative-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: #9dc5da;
+    border-radius: 50%;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgb(179 139 77 / 0.15);
+    padding: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 18px rgb(179 139 77 / 0.35);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .product-name {
+    font-size: 0.9rem;
+    margin-top: 8px;
+    color: #a67c24;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Responsive for smaller screens */
+  @media (max-width: 920px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="section-container" aria-label="Our Best Sellers">
+
+  <h2 class="section-title">Our Best Sellers</h2>
+  <div class="section-decorative-dots">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://www.warmoven.in/cdn/shop/files/pineapple_cake.jpg?v=1749827295&width=1080" />
+      <div class="product-name">Fresh Cream Pineapple Cake</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://bakewithshivesh.com/wp-content/uploads/2024/08/960E4D82-3A2F-436E-89AA-26F56A856DFE.jpg" alt="Overload Brownie" />
+      <div class="product-name">Overload Brownie</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="data:image/jpeg;base64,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" alt="Dense Loaf" />
+      <div class="product-name">Dense Loaf</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://theobroma.in/cdn/shop/files/BakedVadaPav-Square_grande.jpg?v=1711611145" alt="Baked Wada Pao (1 Pc)" />
+      <div class="product-name">Baked Wada Pao (1 Pc)</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfE9SFdSUgowG6wgn3ZeKs_OBgbdRBEJbHOA&s" alt="Blueberry Cheesecake Cup" />
+      <div class="product-name">Blueberry Cheesecake Cup</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://cdn.uengage.io/uploads/7175/image-612645-1756798001.jpeg" alt="Chocoholic Pastry" />
+      <div class="product-name">Chocoholic Pastry</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFwFjoZ0cgRq00j5ajh60xscwwgWzrGS5agw&s" alt="Chocolate Chip Cookies" />
+      <div class="product-name">Chocolate Chip Cookies</div>
+    </div>
+
+    <div class="product-card" tabindex="0">
+      <img class="product-image" src="https://dinnerthendessert.com/wp-content/uploads/2021/07/Palmiers-14.jpg" alt="Butter Palmiers" />
+      <div class="product-name">Butter Palmiers</div>
+    </div>
+
+  </div>
+</body>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Popup Button</title>
+  <style>
+    body {
+      
+
+
+    }
+
+    h2 {
+    margin-top: 50px;
+      font-weight: 600;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: #b28f4a;
+    }
+
+    .decorative-diamonds {
+      margin: 0 auto 16px;
+      width: 90px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .diamond {
+      width: 12px;
+      height: 12px;
+      background-color: #aacbd4;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    p.description {
+      color: #1c1c1c;
+      max-width: 480px;
+      margin: 0 auto 30px;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    button#orderBtn {
+      background-color: #e3a67e;
+      border: 1.5px solid #997d38;
+      padding: 12px 30px;
+      border-radius: 25px;
+      color: #997d38;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    button#orderBtn:hover,
+    button#orderBtn:focus {
+      background-color: transparent;
+      color: #e3a67e;
+      outline: none;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .modal-content {
+      background-color: #fffbea;
+      margin: 120px auto;
+      padding: 30px 25px 35px;
+      border-radius: 12px;
+      max-width: 380px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      color: #b28f4a;
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 24px;
+      color: #997d38;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+    .close-btn:hover {
+      color: #b28f4a;
+    }
+
+    form.login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    form.login-form label {
+      font-weight: 600;
+      color: #6e5734;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    form.login-form input[type="email"],
+    form.login-form input[type="password"] {
+      padding: 10px 12px;
+      border: 1.5px solid #997d38;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+
+    form.login-form input[type="email"]:focus,
+    form.login-form input[type="password"]:focus {
+      border-color: #e3a67e;
+      outline: none;
+    }
+
+    form.login-form button[type="submit"] {
+      background-color: #e3a67e;
+      border: 1.5px solid #997d38;
+      padding: 12px 25px;
+      border-radius: 25px;
+      color: #997d38;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-transform: uppercase;
+      margin-top: 10px;
+      user-select: none;
+    }
+
+    form.login-form button[type="submit"]:hover,
+    form.login-form button[type="submit"]:focus {
+      background-color: transparent;
+      color: #e3a67e;
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 440px) {
+      .modal-content {
+        margin: 60px 10px;
+        padding: 25px 18px 30px;
+        max-width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Like Our Products?</h2>
+  <div class="decorative-diamonds" aria-hidden="true">
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+  </div>
+  <p class="description">
+    Treat yourself to your favourite Theobroma products or surprise your loved ones with an edible gift.
+  </p>
+
+  <!-- Order Button -->
+  <button id="orderBtn" aria-haspopup="dialog" aria-controls="loginModal">Order Online</button>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close login form">&times;</button>
+      <h3 id="modalTitle">Login to Order</h3>
+      <form class="login-form" onsubmit="event.preventDefault(); alert('Login submitted');">
+        <label for="email">Email address</label>
+        <input id="email" type="email" name="email" placeholder="your.email@example.com" required />
+        
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="********" required />
+        
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const orderBtn = document.getElementById('orderBtn');
+    const modal = document.getElementById('loginModal');
+    const closeBtn = modal.querySelector('.close-btn');
+
+    // Show modal
+    orderBtn.addEventListener('click', () => {
+      modal.style.display = 'block';
+      modal.focus();
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    });
+
+    // Close modal function
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      orderBtn.focus();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    // Close modal on outside click
+    window.addEventListener('click', e => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Close modal on Escape key
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.style.display === 'block') {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
