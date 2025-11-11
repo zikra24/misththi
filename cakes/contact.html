@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Sweet Cake</title>
+  <link rel="stylesheet" href="contact.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fce4ec;
+  padding: 15px 60px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #b3475b;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #5a2d34;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #b3475b;
+}
+
+.nav-btns {
+  display: flex;
+  gap: 15px;
+}
+
+.order-btn {
+  background-color: #b3475b;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background-color: #8a2e3e;
+}
+
+/* Contact Section */
+.contact-section {
+  background-color: #f2f5f7;
+  padding: 60px 80px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+}
+
+/* Form */
+.form-container {
+  flex: 1;
+  min-width: 320px;
+  margin-right: 50px;
+}
+
+.form-container h2 {
+  color: #5a2d34;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #4b2b2f;
+}
+
+input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.95em;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #b3475b;
+  outline: none;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.submit-btn, .reset-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.submit-btn {
+  background-color: #b3475b;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #8a2e3e;
+}
+
+.reset-btn {
+  background-color: #ccc;
+}
+
+.reset-btn:hover {
+  background-color: #999;
+}
+
+/* Info Section */
+.info-container {
+  flex: 1;
+  min-width: 280px;
+  background-color: #f9f2f3;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.contact-icon {
+  width: 70px;
+  margin-bottom: 20px;
+}
+
+.info-container h3 {
+  color: #b3475b;
+  margin-bottom: 15px;
+}
+
+.info-container p {
+  color: #4b2b2f;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #fce4ec;
+  color: #5a2d34;
+  margin-top: 40px;
+}</style>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🍰 Sweet Cake</div>
+    <nav>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Speciality Cakes</a></li>
+        <li><a href="#">Find Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="nav-btns">
+      <button class="search-btn">🔍</button>
+      <button class="order-btn">Order Online</button>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-container">
+      
+      <!-- Left Side: Form -->
+      <div class="form-container">
+        <h2>Contact Us</h2>
+        <form action="#" method="post">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="fname" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="lname" required>
+          </div>
+          <div class="form-group">
+            <label>Mobile *</label>
+            <input type="tel" name="mobile" pattern="[0-9]{10}" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label>Requirement Date</label>
+            <input type="text" name="date" placeholder="DD/MM/YYYY">
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" name="city" required>
+          </div>
+          <div class="form-group">
+            <label>Zip Code *</label>
+            <input type="text" name="zip" required>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="submit-btn">SUBMIT</button>
+            <button type="reset" class="reset-btn">RESET</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Side: Address Info -->
+      <div class="info-container">
+        <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" alt="Contact Icon" class="contact-icon">
+        <h3>Sweet Cake Bakery</h3>
+        <p><strong>Registered Address:</strong><br>
+        123 Baker Street, Opp. Cake Plaza,<br>
+        Downtown City, Mumbai – 400001,<br>
+        Maharashtra, India.</p>
+
+        <p><strong>Grievance Officer:</strong><br>
+        Ms. Ayesha Khan<br>
+        Customer Relations & Support Lead</p>
+
+        <p><strong>Contact Details:</strong><br>
+        📞 +91 98765 43210<br>
+        📧 contact@sweetcake.in</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Sweet Cake Bakery | All rights reserved</p>
+  </footer>
+
+</body>
+</html>

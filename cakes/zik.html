@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Crumbs Bakery</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif; /* Elegant serif font for bakery feel */
+            line-height: 1.6;
+            color: #5D4E37; /* Light brown for text */
+            background-color: #F9F6F0; /* Cream background */
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Sticky Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #FFF8F0; /* Light cream */
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D4A574; /* Light brown */
+        }
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+        .nav-links li a {
+            transition: color 0.3s ease;
+        }
+        .nav-links li a:hover {
+            color: #E8A87C; /* Light pink on hover */
+        }
+        .nav-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .btn {
+            padding: 10px 20px;
+             border: none;
+            
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            background-color: #D4A574;
+            color: white;
+            border: none;
+            border-radius: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            min-height: 44px; /* Touch-friendly for mobile */
+        }
+        .btn:hover {
+            background-color: #E8A87C;
+        }
+        /* Hamburger Menu Styles */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            color: #D4A574;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #D4A574;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 4rem 2rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero-left h1 {
+            font-size: 3rem;
+            color: #5D4E37;
+            margin-bottom: 1rem;
+        }
+        .hero-left p {
+            font-size: 1.2rem;
+            color: #8B7D6B; /* Beige */
+            margin-bottom: 2rem;
+        }
+        .hero-right img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            margin-left: auto; /* Align fully to the right without boundary */
+            /* Removed border-radius and box-shadow for no boundary or shadow */
+        }
+
+        /* Our Story Section - Enhanced with Two Image Cards */
+        .story {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            background: linear-gradient(to right, #FFF8F0 0%, #F9F6F0 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .story.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story h2 {
+            font-size: 2.5rem;
+            color: #5D4E37;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .image-cards {
+            display: grid;
+            grid-template-columns: 1fr; /* Changed to stack cards vertically: one on top, other below */
+            gap: 2rem;
+        }
+        .card {
+            background-color: #FFF8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card .caption {
+            padding: 1rem;
+            text-align: center;
+            color: #8B7D6B;
+            font-size: 1rem;
+        }
+        .story-text {
+            color: #8B7D6B;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .story-text p {
+            margin-bottom: 1.5rem;
+        }
+        .story-text blockquote {
+            font-style: italic;
+            color: #D4A574;
+            border-left: 4px solid #E8A87C;
+            padding-left: 1rem;
+            margin: 2rem 0;
+        }
+
+        /* Responsive Design - Enhanced for Mobile */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .logo img {
+                width: 30px;
+                height: 30px;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+                text-align: center;
+                background-color: #FFF8F0;
+                padding: 1rem 0;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li a {
+                padding: 0.5rem;
+                display: block;
+            }
+            .nav-right {
+                gap: 0.5rem;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+            .hero, .story-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 1rem;
+                gap: 1rem;
+            }
+            .hero-left h1 {
+                font-size: 2rem;
+            }
+            .hero-left p {
+                font-size: 1rem;
+            }
+            .hero-right img {
+                width: 200px;
+                height: 200px;
+                margin: 0 auto;
+            }
+            .image-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .story h2 {
+                font-size: 1.8rem;
+            }
+            .story-text p {
+                font-size: 1rem;
+            }
+            .story {
+                padding: 3rem 1rem;
+            }
+        }
+        /* Additional breakpoint for very small screens */
+        @media (max-width: 480px) {
+            .hero-left h1 {
+                font-size: 1.8rem;
+            }
+            .hero-right img {
+                width: 150px;
+                height: 150px;
+            }
+            nav {
+                padding: 0.5rem 1rem;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .story h2 {
+                font-size: 1.5rem;
+            }
+        }
+    /* Section Styling */
+
+    section.products {
+    
+    text-align: center;
+  }
+
+  /* Title Styling */
+  section.products h2 {
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    margin-top: 100px;
+  }
+
+  /* Decorative dots */
+  section.products .decorative-dots {
+    color: #b28fb2;
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 20px;
+  }
+
+  /* Products grid container */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 35px;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 20px rgba(93, 58, 88, 0.1);
+  }
+
+  /* Individual product card */
+  .product-card {
+    background-color: #faf6fb;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(93, 58, 88, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(93, 58, 88, 0.25);
+  }
+
+  /* Product images styling */
+  .product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Product label */
+  .product-card .label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #7b617c;
+    letter-spacing: 0.03em;
+  }
+
+  /* View More button */
+  .btn-view-more {
+    margin-top: 40px;
+    padding: 10px 28px;
+    background-color: #c4dcef;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #454556;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(196, 220, 239, 0.6);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 30px;
+  }
+
+  .btn-view-more:hover {
+    background-color: #a5c5e9;
+    box-shadow: 0 6px 16px rgba(165, 197, 233, 0.8);
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    section.products {
+      padding: 30px 15px;
+    }
+    .product-card img {
+      height: 140px;
+    }
+  }
+  .container-gift {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 10000px;
+    }
+    .text {
+        margin-top: 100px;
+      max-width: 400px;
+    }
+    .text h1 {
+      color: #6e4f31;
+      font-weight: 700;
+      margin: 0 0 10px;
+      margin-left: 100px;
+    }
+    .text p {
+      color: #333;
+      font-size: 16px;
+      margin: 0 0 20px;
+      margin-left: 100px;
+    }
+    .btn-gift {
+      margin-left: 100px;
+      background: #aac8d1;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      color: #3a3a3a;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background-color 0.3s;
+      margin-bottom: 50px;
+      border-color: #44192b;
+    }
+    .btn-gift:hover {
+      background-color: #91b7be;
+    }
+    .image img {
+      margin-top: 100px;
+      max-width:700px;
+      border-radius: 10px;
+      margin-left: 300px;
+      height: 300px;
+      border-width: 100px;
+    }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <img src="c2.png" height="500" alt="Sweet Crumbs Bakery Logo">
+            Sweet Crumbs
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="btn">Login</button>
+            <button class="btn">Cart</button>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <h1>Freshly Baked Happiness Every Day</h1>
+            <p>Welcome to Sweet Cakes– Where Every Bite is a Celebration! At
+                    Heavenly Bakes, we believe that every occasion deserves a sweet
+                    touch, and what better way to celebrate than with our freshly baked,
+                    delicious cakes? Whether you're marking a special milestone, hosting
+                    a party, or simply indulging in a treat, we have something to
+                    satisfy every sweet tooth.Indulge in our artisanal treats made with love and the finest ingredients.</p>
+            <button class="btn">Explore Menu</button>
+        </div>
+        <div class="hero-image">
+                <img src="z.png" alt="responsive image" width="500" height="400" />
+            </div>
+    </section>
+
+    <!-- Our Story Section - Enhanced with Two Image Cards -->
+    <section class="story" id="about">
+        <h2>Our Story</h2>
+        <div class="story-content">
+            <div class="image-cards">
+                <div class="card">
+                    <img src="cafeimage.webp" alt="Cozy interior of Sweet Crumbs Bakery">
+                    <div class="caption">Our Warm and Inviting Bakery Space</div>
+                </div>
+                <div class="card">
+                    <img src="cakeshelf.webp" alt="Skilled bakers crafting pastries">
+                    <div class="caption">Passionate Bakers Bringing Recipes to Life</div>
+                </div>
+            </div>
+            <div class="story-text">
+                <p>At Sweet Crumbs, we pour love into every recipe. Our cakes, pastries, and breads are baked fresh daily — inspired by family traditions passed down for generations. With over two decades of experience, we have become a cornerstone of our community, dedicated to crafting baked goods that not only delight the palate but also evoke cherished memories.</p>
+                <p>Founded in 1998, we blend timeless techniques with modern flavors to create moments of joy in every bite. Our skilled bakers use only the highest-quality ingredients, ensuring that each product is a testament to our commitment to excellence and sustainability.</p>
+                <blockquote>"Baking is not just a profession; it's our passion. Every loaf, every cake, tells a story of dedication and warmth." – The Sweet Crumbs Team</blockquote>
+                <p>From humble beginnings in a small kitchen to a beloved neighborhood bakery, Sweet Crumbs has grown through the support of our loyal customers. We invite you to join us in celebrating the art of baking, one delicious creation at a time.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth fade-in animation on scroll for Our Story section
+        const storySection = document.querySelector('.story');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(storySection);
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+    </script>
+
+<section class="products" aria-label="Our Products">
+  <h2>Our Products</h2>
+  <div class="decorative-dots">••••</div>
+
+  <div class="products-grid">
+    <article class="product-card">
+      <img src="https://flouringkitchen.com/wp-content/uploads/2023/07/BW1A4089-2.jpg" alt="Red Velvet Cake dessert" />
+      <div class="label">CAKES</div>
+    </article>
+
+    <article class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdBW4W-3x_osH5jYgOQR69xyqjhHjE2xH1Ag&s" alt="Chocolate Brownies" />
+      <div class="label">BROWNIES</div>
+    </article>
+
+    <article class="product-card">
+      <img src="https://www.cookingwithmykids.co.uk/wp-content/uploads/2019/09/strawberry-cupcakes-1-33.jpg" alt="Chocolate Desserts & Cupcakes" />
+      <div class="label">DESSERTS & CUPCAKES</div>
+    </article>
+
+    <article class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8aCLVKJn-8HMIjQeMwvFY66o_uNnD71kEyw&s" alt="Buttery Pastry" />
+      <div class="label">PASTRIES</div>
+    </article>
+  </div>
+
+  <button class="btn-view-more" type="button" aria-label="View more products">VIEW MORE</button>
+</section>
+
+<div class="container-gift">
+    <div class="text">
+      <h1>Packed with love &amp;<br>all your favourites!</h1>
+      <p>Now gift your loved ones our special hampers curated with our signature products.</p>
+      <button class="btn-gift" onclick="window.location.href='https://theobroma.in/collections/gifting'">KNOW MORE</button>
+    </div>
+    <div class="image">
+      <img src="https://theobroma.in/cdn/shop/files/HIGH_RES_Hamper_Gifting_02_-_1200x1000_1.jpg?v=1682674967" alt="Gift Hamper"/>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
